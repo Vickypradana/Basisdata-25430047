@@ -3,9 +3,9 @@ USE kopma_47;
 
 SET SESSION sql_mode = CONCAT(@@sql_mode, ',ONLY_FULL_GROUP_BY');
 
--- =============================================
+
 -- D.1 Subquery Skalar
--- =============================================
+
 -- Barang yang harganya di atas rata-rata semua barang
 -- Hasil yang diharapkan: 6 barang, dipimpin Kopi Susu Kaleng (11500.00)
 SELECT kode_barang,
@@ -15,9 +15,9 @@ FROM barang
 WHERE harga_jual_barang > (SELECT AVG(harga_jual_barang) FROM barang)
 ORDER BY harga_jual_barang DESC;
 
--- =============================================
+
 -- D.2 NOT IN dibandingkan NOT EXISTS
--- =============================================
+
 -- Cara 1: NOT IN (jebakan NULL -> hasil: 0 baris karena ada penjualan.id_anggota IS NULL)
 SELECT no_anggota, nama_anggota
 FROM anggota
@@ -32,9 +32,9 @@ WHERE NOT EXISTS (
     WHERE p.id_anggota = a.id_anggota
 );
 
--- =============================================
+
 -- D.3 Tabel Turunan (Derived Table)
--- =============================================
+-
 -- Rata-rata total per nota: total tiap nota dihitung dulu di tabel turunan AS t, baru dirata-ratakan
 -- Hasil yang diharapkan: rata_nota = 15980 (1198500 / 75 nota)
 SELECT ROUND(AVG(t.total), 0) AS rata_nota
@@ -45,9 +45,8 @@ FROM (
     GROUP BY d.id_penjualan
 ) AS t;
 
--- =============================================
 -- D.4 Operasi Himpunan (INTERSECT dan EXCEPT)
--- =============================================
+
 -- 1) INTERSECT: barang yang pernah dibeli dari pemasok DAN pernah terjual (hasil: id_barang 1..11)
 SELECT id_barang FROM detail_pembelian
 INTERSECT
@@ -58,9 +57,8 @@ SELECT id_barang FROM detail_pembelian
 EXCEPT
 SELECT id_barang FROM detail_penjualan;
 
--- =============================================
+
 -- E. Latihan dan Modifikasi
--- =============================================
 
 -- E.1 (1): Tulis ulang INTERSECT memakai IN
 -- Hasil yang diharapkan: id_barang 1 s.d. 11 (sama dengan INTERSECT)

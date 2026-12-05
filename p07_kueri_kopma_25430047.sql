@@ -26,9 +26,9 @@ SELECT no_anggota, nama_anggota, no_hp_anggota
 FROM anggota
 WHERE no_hp_anggota IS NULL;
 
--- =============================================
+
 -- D.2 Pola Teks dan Nilai Kosong
--- =============================================
+
 
 -- D.2 LIKE + Fungsi Skalar: anggota yang namanya mengandung huruf 'a'
 -- Hasil yang diharapkan: 5 anggota terbaru yang namanya ada huruf 'a',

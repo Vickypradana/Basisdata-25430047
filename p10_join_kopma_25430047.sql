@@ -38,9 +38,9 @@ LEFT JOIN detail_penjualan d ON d.id_barang = b.id_barang
 GROUP BY b.id_barang, b.kode_barang, b.nama_barang
 HAVING COUNT(d.id_barang) = 0;
 
--- =============================================
+
 -- D.4 Membuktikan Perkalian Kartesius
--- =============================================
+
 -- 1) Tanpa syarat penggabungan (perkalian Kartesius: 75 x 149 = 11175 baris)
 SELECT COUNT(*) AS jumlah_kartesius
 FROM penjualan, detail_penjualan;
@@ -50,9 +50,9 @@ SELECT COUNT(*) AS jumlah_join_benar
 FROM penjualan p
 JOIN detail_penjualan d ON d.id_penjualan = p.id_penjualan;
 
--- =============================================
+
 -- E. Latihan dan Modifikasi
--- =============================================
+
 
 -- E.1: Nota bulan Oktober beserta nama kasir dan nama anggota (pembeli umum tampil 'Umum')
 -- Jalur ERD: penjualan -> petugas dan penjualan -> anggota (LEFT JOIN)
